@@ -185,10 +185,84 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
 .geo-footer i{flex:1}
 .geo-footer i:nth-child(1){background:var(--blue)} .geo-footer i:nth-child(2){background:var(--cyan)} .geo-footer i:nth-child(3){background:var(--green)} .geo-footer i:nth-child(4){background:var(--yellow)} .geo-footer i:nth-child(5){background:var(--orange)} .geo-footer i:nth-child(6){background:var(--magenta)}
 .restart{background:#fff;color:var(--blue-dark);border:none;box-shadow:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== INTERATIVIDADE & MOVIMENTO ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes popIn{0%{transform:scale(.92)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shakeX{0%,100%{transform:translateX(0)}18%{transform:translateX(-7px)}36%{transform:translateX(7px)}54%{transform:translateX(-5px)}72%{transform:translateX(5px)}}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(0,174,239,.45)}100%{box-shadow:0 0 0 18px rgba(0,174,239,0)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes confettiFall{0%{transform:translateY(-10vh) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+@keyframes heroDrift{0%{transform:translateX(0)}100%{transform:translateX(-28px)}}
+
+/* Entrada das seções ao rolar */
+.station,.how-card,.finale{opacity:0}
+.station.inview,.how-card.inview,.finale.inview{animation:fadeUp .65s cubic-bezier(.22,1,.36,1) both}
+.how-card:nth-child(2).inview{animation-delay:.08s}.how-card:nth-child(3).inview{animation-delay:.16s}
+.no-anim .station,.no-anim .how-card,.no-anim .finale{opacity:1;animation:none}
+
+/* Destaque ao navegar entre tópicos */
+.station.highlight{animation:pulseRing .9s ease-out 2}
+.station.highlight .num{animation:popIn .5s ease both}
+.num{animation:floaty 4.5s ease-in-out infinite}
+.s2 .num{animation-delay:.4s}.s3 .num{animation-delay:.8s}.s4 .num{animation-delay:1.2s}.s5 .num{animation-delay:1.6s}
+
+/* Botões vivos */
+.btn,.navpill,.choice,.headline,.step,.chat-choices button,.avatar-btns button,.hunt button{transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;position:relative;overflow:hidden}
+.btn:hover,.navpill:hover{transform:translateY(-2px)}
+.btn:active,.navpill:active,.choice:active,.headline:active,.chat-choices button:active{transform:scale(.97)}
+.navpill{transition:all .25s ease}
+.navpill.active-nav{border-color:var(--blue);background:var(--blue);color:#fff;box-shadow:0 6px 16px rgba(11,94,215,.28);transform:translateY(-1px)}
+.choice:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(18,50,94,.10)}
+.post,.mail,.headline{transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease}
+.post:hover,.mail:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,94,215,.08)}
+.post.answered-ok{border-color:var(--green);background:#f4fff8;animation:popIn .45s ease}
+.post.answered-bad,.mail.answered-bad{animation:shakeX .45s ease;border-color:#ff8fab}
+.mail.answered-ok{border-color:var(--green);background:#f4fff8;animation:popIn .45s ease}
+.headline.selected{border-color:var(--orange);background:#fff7e6;transform:scale(1.015);box-shadow:0 10px 22px rgba(255,107,0,.14)}
+.feedback.show{animation:fadeUp .45s ease both}
+.bubble{animation:fadeUp .35s ease both}
+.hunt button.found{animation:popIn .4s ease}
+.step.active{animation:popIn .3s ease}
+
+/* Barra de progresso com brilho */
+.progress-fill{position:relative;background:linear-gradient(90deg,var(--cyan),var(--green),var(--cyan));background-size:200% 100%;animation:shimmer 2.2s linear infinite;transition:width .7s cubic-bezier(.22,1,.36,1)}
+
+/* Ripple ao clicar */
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rippleAnim .55s ease-out forwards;pointer-events:none;width:120px;height:120px;margin:-60px 0 0 -60px}
+@keyframes rippleAnim{to{transform:scale(2.4);opacity:0}}
+.choice .ripple,.navpill .ripple{background:rgba(11,94,215,.18)}
+
+/* Transição entre tópicos — faixa colorida */
+#wipe{position:fixed;inset:0;z-index:200;pointer-events:none;display:flex;opacity:0}
+#wipe i{flex:1;transform:scaleY(0);transform-origin:top}
+#wipe i:nth-child(1){background:var(--blue)}#wipe i:nth-child(2){background:var(--cyan)}#wipe i:nth-child(3){background:var(--green)}#wipe i:nth-child(4){background:var(--yellow)}#wipe i:nth-child(5){background:var(--orange)}#wipe i:nth-child(6){background:var(--magenta)}
+#wipe.play{opacity:1}
+#wipe.play i{animation:wipeAnim .55s cubic-bezier(.22,1,.36,1) both}
+#wipe.play i:nth-child(2){animation-delay:.04s}#wipe.play i:nth-child(3){animation-delay:.08s}#wipe.play i:nth-child(4){animation-delay:.12s}#wipe.play i:nth-child(5){animation-delay:.16s}#wipe.play i:nth-child(6){animation-delay:.20s}
+@keyframes wipeAnim{0%{transform:scaleY(0)}45%,55%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* Toast de conquista + confetes */
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);z-index:210;background:var(--blue-dark);color:#fff;font-weight:800;padding:13px 20px;border-radius:999px;box-shadow:0 14px 32px rgba(6,47,99,.35);opacity:0;pointer-events:none;max-width:92vw;text-align:center;font-size:.98rem}
+#toast.show{animation:toastIn .35s ease both}
+#confetti{position:fixed;inset:0;z-index:205;pointer-events:none;overflow:hidden}
+.confetti-piece{position:absolute;top:-4vh;width:10px;height:16px;border-radius:2px;animation:confettiFall 1.6s ease-in forwards}
+
+/* Hero com movimento sutil */
+.hero h1{animation:fadeUp .7s ease both}
+.hero p.lead,.hero .event-card{animation:fadeUp .7s .12s ease both}
+.banner-wrap{animation:fadeUp .7s .18s ease both}
+.geo-strip svg{animation:heroDrift 7s ease-in-out infinite alternate}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.station,.how-card,.finale{opacity:1!important}}
 </style>
 </head>
 <body>
+<div id="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="confetti" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <header class="hero">
   <div class="hero-inner">
@@ -260,6 +334,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
     <div class="scorebar"><span>Estação 1</span><span id="score1">0 / 5 acertos</span></div>
     <div class="feed" id="feed"></div>
     <div class="feedback" id="fb1"></div>
+    <div style="margin-top:16px;text-align:right"><button class="btn btn-primary" onclick="goTo('estacao2')">Próxima estação: Lab Deepfake →</button></div>
   </div>
 </section>
 
@@ -309,6 +384,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
         </div>
       </div>
     </div>
+    <div style="margin-top:16px;text-align:right"><button class="btn btn-primary" onclick="goTo('estacao3')">Próxima estação: Detetive da Manchete →</button></div>
   </div>
 </section>
 
@@ -331,6 +407,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
     <div class="headlines" id="headlines"></div>
     <div class="feedback" id="fb3"></div>
     <div class="enem"><strong>🎓 Conexão ENEM:</strong> isso se chama <em>enquadramento (framing)</em>. Na prova e na redação, desconfie de títulos que escolhem só metade do fato. Pergunte sempre: <em>o que esta manchete quer que eu sinta? O que ela deixou de fora?</em></div>
+    <div style="margin-top:16px;text-align:right"><button class="btn btn-primary" onclick="goTo('estacao4')">Próxima estação: Caiu no Golpe? →</button></div>
   </div>
 </section>
 
@@ -370,6 +447,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
         <button class="btn btn-green" style="margin-top:12px" onclick="completeStation(4)">Já testei — concluir estação</button>
       </div>
     </div>
+    <div style="margin-top:16px;text-align:right"><button class="btn btn-primary" onclick="goTo('estacao5')">Próxima estação: Cyberbullying →</button></div>
   </div>
 </section>
 
@@ -388,6 +466,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
     <div class="chat" id="chatBox" aria-live="polite"></div>
     <div class="chat-choices" id="chatChoices"></div>
     <div class="feedback" id="fb5"></div>
+    <div style="margin-top:16px;text-align:right"><button class="btn btn-green" onclick="goTo('resultado')">Ver meu resultado ★</button></div>
   </div>
 </section>
 
@@ -438,8 +517,44 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
 /* ============ ESTADO ============ */
 var done = {1:false,2:false,3:false,4:false,5:false};
 var scores = {1:0,2:0,3:0,4:0,5:0};
-function goTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showToast(msg){
+  var t=document.getElementById('toast'); if(!t) return;
+  t.textContent=msg; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  clearTimeout(t._hide); t._hide=setTimeout(function(){ t.classList.remove('show'); },2600);
+}
+function launchConfetti(big){
+  if(reduceMotion) return;
+  var wrap=document.getElementById('confetti'); if(!wrap) return;
+  var colors=['#0b5ed7','#00aeef','#00b36b','#ffc800','#ff6b00','#e6007e'];
+  var total= big ? 90 : 42;
+  for(var i=0;i<total;i++){
+    var p=document.createElement('span'); p.className='confetti-piece';
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.background=colors[i%colors.length];
+    p.style.animationDelay=(Math.random()*0.25)+'s';
+    p.style.animationDuration=(1.3+Math.random()*0.9)+'s';
+    p.style.width=(7+Math.random()*7)+'px';
+    wrap.appendChild(p);
+    (function(el){ setTimeout(function(){ el.remove(); },2600); })(p);
+  }
+}
+function goTo(id){
+  var target=document.getElementById(id); if(!target) return;
+  /* marca pílula ativa */
+  document.querySelectorAll('[data-nav]').forEach(function(p){ p.classList.toggle('active-nav', p.getAttribute('data-nav')===id); });
+  if(reduceMotion){ target.scrollIntoView(); return; }
+  var wipe=document.getElementById('wipe');
+  if(wipe){ wipe.classList.remove('play'); void wipe.offsetWidth; wipe.classList.add('play'); setTimeout(function(){ wipe.classList.remove('play'); },950); }
+  /* rola no meio da transição, para parecer troca de tópico */
+  setTimeout(function(){
+    target.scrollIntoView({behavior:'smooth'});
+    target.classList.remove('highlight'); void target.offsetWidth;
+    if(target.classList.contains('station')||target.id==='resultado'){ target.classList.add('highlight'); setTimeout(function(){ target.classList.remove('highlight'); },1900); }
+  }, reduceMotion ? 0 : 260);
+}
 function completeStation(n){
+  var isNew=!done[n];
   if(done[n]) return;
   done[n]=true;
   var count=0; for(var k in done) if(done[k]) count++;
@@ -448,14 +563,40 @@ function completeStation(n){
   document.querySelectorAll('[data-nav]').forEach(function(p){
     if(p.getAttribute('data-nav')==='estacao'+n) p.classList.add('done');
   });
-  document.getElementById('r'+n).textContent='✓';
+  var cell=document.getElementById('r'+n); cell.textContent='✓'; cell.parentElement.style.animation='none'; void cell.parentElement.offsetWidth; cell.parentElement.style.animation='popIn .5s ease both';
+  if(isNew){
+    launchConfetti(count===5);
+    showToast(count===5 ? '🏆 Todas as 5 estações concluídas! Você arrasou!' : '🎉 Estação '+n+' concluída! '+count+' de 5 — continue assim!');
+  }
   if(count===5){
     document.getElementById('finalTitle').textContent='🏆 Você completou a Estação Interativa!';
     document.getElementById('finalText').textContent='Você investigou um feed, desmontou um deepfake, comparou manchetes, fugiu de golpes e enfrentou um caso de cyberbullying. Esse olhar crítico — parar, investigar, buscar e rastrear — é exatamente o que a disciplina de Tecnologias das Comunicações treinou o ano todo. Compartilhe o checklist, não a fake news.';
+    setTimeout(function(){ goTo('resultado'); },700);
   } else {
     document.getElementById('finalTitle').textContent='Faltam '+(5-count)+' estação(ões) — você está no caminho!';
   }
 }
+/* Entrada animada ao rolar + ripple nos cliques */
+(function(){
+  var els=document.querySelectorAll('.station,.how-card,.finale');
+  if(reduceMotion || !('IntersectionObserver' in window)){ els.forEach(function(e){ e.classList.add('inview'); }); document.body.classList.add('no-anim'); }
+  else{
+    var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('inview'); io.unobserve(en.target); } }); },{threshold:0.08, rootMargin:'0px 0px -30px 0px'});
+    els.forEach(function(e){ io.observe(e); });
+    /* segurança: se algo não entrar, revela após 1.2s */
+    setTimeout(function(){ els.forEach(function(e){ if(!e.classList.contains('inview')){ var r=e.getBoundingClientRect(); if(r.top<window.innerHeight) e.classList.add('inview'); } }); },1200);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(ev){ ev.preventDefault(); goTo(a.getAttribute('href').slice(1)); });
+  });
+  document.addEventListener('click',function(ev){
+    var btn=ev.target.closest('.btn,.navpill,.choice,.headline,.chat-choices button,.avatar-btns button');
+    if(!btn||reduceMotion) return;
+    var rect=btn.getBoundingClientRect(); var rip=document.createElement('span'); rip.className='ripple';
+    rip.style.left=(ev.clientX-rect.left)+'px'; rip.style.top=(ev.clientY-rect.top)+'px';
+    btn.appendChild(rip); setTimeout(function(){ rip.remove(); },600);
+  },false);
+})();
 function resetAll(){ location.reload(); }
 
 /* ============ ESTAÇÃO 1 — FEED ============ */
@@ -476,6 +617,7 @@ posts.forEach(function(p,i){
 function answerFeed(i,saidFake,btn){
   var p=posts[i]; var correct=(saidFake===p.fake);
   var postEl=btn.closest('.post');
+  postEl.classList.add(correct?'answered-ok':'answered-bad');
   postEl.querySelectorAll('.choice').forEach(function(b){b.disabled=true;});
   var v=document.getElementById('verdict'+i); v.classList.add('show');
   v.innerHTML=(correct?'✅ Você acertou! ':'❌ Não foi dessa vez. ')+p.why+'<ul class="clues">'+p.clues.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul>';
@@ -587,6 +729,7 @@ headlinesData.forEach(function(hd,i){
   b.innerHTML='<div class="tag" style="color:var(--orange)">Manchete '+(i+1)+'</div><h3>'+hd.h+'</h3><p>'+hd.emoLabel+'</p><div class="meter"><i style="width:'+hd.emo+'%"></i></div>';
   b.onclick=function(){
     hlSeen[i]=true;
+    document.querySelectorAll('.headline').forEach(function(x){x.classList.remove('selected');}); b.classList.add('selected');
     var fb=document.getElementById('fb3'); fb.classList.add('show'); fb.classList.remove('ok','bad'); fb.style.background='#fff7e6'; fb.style.border='2px solid var(--yellow)';
     fb.innerHTML='<strong>'+hd.frame+'</strong><br>'+hd.analysis;
     var n=Object.keys(hlSeen).length;
@@ -612,7 +755,8 @@ mails.forEach(function(m,i){
 });
 function answerMail(i,saidFake,btn){
   var m=mails[i]; var correct=(saidFake===m.fake);
-  btn.closest('.mail').querySelectorAll('.choice').forEach(function(b){b.disabled=true;});
+  var mailEl=btn.closest('.mail'); mailEl.classList.add(correct?'answered-ok':'answered-bad');
+  mailEl.querySelectorAll('.choice').forEach(function(b){b.disabled=true;});
   var v=document.getElementById('mverdict'+i); v.classList.add('show');
   v.innerHTML=(correct?'✅ Acertou! ':'❌ Caiu nessa. ')+m.why+'<br><span style="font-weight:600;color:var(--ink)">'+m.clues+'</span>';
   v.style.color=correct?'var(--green-dark)':'#a4133c';
