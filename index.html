@@ -170,7 +170,7 @@ input[type=range]{width:100%;accent-color:var(--magenta);min-height:36px}
 .finale{margin-top:28px;background:linear-gradient(135deg,var(--blue) 0%,#0077b6 55%,var(--green) 130%);color:#fff;border-radius:26px;padding:26px 22px;overflow:hidden;position:relative}
 .finale h2{font-size:clamp(1.6rem,4vw,2.2rem)}
 .finale p{line-height:1.6;opacity:.95;max-width:65ch}
-.result-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.result-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0}
 @media(max-width:820px){.result-grid{grid-template-columns:repeat(2,1fr)}}
 .result-cell{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.35);border-radius:14px;padding:12px;text-align:center}
 .result-cell b{display:block;font-size:1.3rem}
@@ -185,6 +185,70 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
 .geo-footer i{flex:1}
 .geo-footer i:nth-child(1){background:var(--blue)} .geo-footer i:nth-child(2){background:var(--cyan)} .geo-footer i:nth-child(3){background:var(--green)} .geo-footer i:nth-child(4){background:var(--yellow)} .geo-footer i:nth-child(5){background:var(--orange)} .geo-footer i:nth-child(6){background:var(--magenta)}
 .restart{background:#fff;color:var(--blue-dark);border:none;box-shadow:none}
+
+
+/* ===== ESTAÇÃO 6 — JOGO GUARDIÃO DA VERDADE ===== */
+.s6 .num{background:var(--blue)} .s6 .tag{color:var(--blue)}
+#jogo .gamecard{background:#0f2340;border-radius:20px;padding:10px;box-shadow:0 14px 32px rgba(11,94,215,.20);min-width:0;max-width:100%}
+#jogo .g-hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+#jogo .g-hud-group{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#jogo .g-hud-item{font-weight:800;font-size:14px;line-height:1}
+#jogo .g-hud-item small{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+#jogo .g-hud-item .val{font-size:18px}
+#jogo .g-hearts{font-size:18px;letter-spacing:2px}
+#jogo .g-progress{flex:1;min-width:140px;max-width:280px}
+#jogo .g-progress-track{height:10px;background:#e6eef6;border-radius:999px;overflow:hidden;margin-top:4px}
+#jogo .g-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:999px;transition:width .4s ease}
+#jogo .g-hud-btns{display:flex;gap:6px}
+#jogo .g-icon-btn{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+#jogo .g-icon-btn:active{transform:scale(.94)}
+#jogo .g-stage{position:relative;border-radius:16px;overflow:hidden;background:#87ceeb;aspect-ratio:16/9;min-height:260px;width:100%;max-width:100%;min-width:0}
+#jogo .g-stage canvas{display:block;width:100%;height:100%;max-width:100%}
+#jogo .g-level-banner{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.95);border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:flex;gap:8px;align-items:center;z-index:3}
+#jogo .g-level-banner b{color:var(--blue)}
+#jogo .g-toast{position:absolute;top:12px;right:12px;background:#12263a;color:#fff;padding:9px 13px;border-radius:999px;font-weight:800;font-size:13px;opacity:0;transform:translateY(-6px);transition:.25s;z-index:3;pointer-events:none}
+#jogo .g-toast.show{opacity:1;transform:none}
+#jogo .g-overlay{position:absolute;inset:0;background:rgba(10,28,52,.84);display:flex;align-items:center;justify-content:center;padding:16px;z-index:5;text-align:center;overflow-y:auto}
+#jogo .g-overlay[hidden]{display:none}
+#jogo .g-overlay-box{background:#fff;border-radius:20px;padding:24px 20px;max-width:520px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);max-height:100%;overflow-y:auto}
+#jogo .g-overlay-box .emoji-big{font-size:48px;line-height:1}
+#jogo .g-overlay-box h2{font-size:clamp(1.4rem,4vw,2rem);margin-top:8px;color:var(--blue-dark)}
+#jogo .g-overlay-box p{color:#41566c;font-weight:600;line-height:1.55;margin:10px 0 0}
+#jogo .g-btn-primary{background:var(--green);color:#fff;box-shadow:0 6px 0 var(--green-dark);width:100%;margin-top:16px;font-size:1.05rem}
+#jogo .g-keys{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+#jogo .g-keys span{background:#12263a;color:#fff;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:800}
+#jogo .g-quiz-options{display:grid;gap:10px;margin-top:16px;text-align:left}
+#jogo .g-quiz-opt{width:100%;text-align:left;background:#f2f7fd;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-weight:800;font-size:.95rem;cursor:pointer;line-height:1.4;font-family:inherit;min-height:44px}
+#jogo .g-quiz-opt:hover{border-color:var(--cyan);background:#eaf6ff}
+#jogo .g-quiz-opt.correct{background:#dcfce7;border-color:var(--green);color:#14532d}
+#jogo .g-quiz-opt.wrong{background:#fee2e2;border-color:#ef4444;color:#7f1d1d}
+#jogo .g-quiz-feedback{margin-top:12px;font-weight:800;line-height:1.5;padding:12px;border-radius:12px;display:none}
+#jogo .g-quiz-feedback.show{display:block}
+#jogo .g-quiz-feedback.ok{background:#dcfce7;color:#14532d}
+#jogo .g-quiz-feedback.no{background:#fef3c7;color:#92400e}
+#jogo .g-score-big{font-family:'Baloo 2',sans-serif;font-size:52px;color:var(--blue);line-height:1}
+#jogo .g-stars{font-size:26px;letter-spacing:4px;margin-top:6px}
+#jogo .g-touch{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+#jogo .g-touch-group{display:flex;gap:10px}
+#jogo .g-touch-btn{flex:1;min-width:76px;height:64px;border-radius:16px;border:none;font-size:26px;font-weight:900;cursor:pointer;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;font-family:inherit}
+#jogo .g-touch-btn:active{transform:scale(.95);filter:brightness(1.1)}
+#jogo .tb-left,#jogo .tb-right{background:#1e4a7a}
+#jogo .tb-jump{background:var(--orange);min-width:130px;font-size:18px;letter-spacing:.03em}
+#jogo .g-hint{text-align:center;color:#dbeafe;font-size:13px;font-weight:700;margin:8px 0 2px}
+#jogo .g-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#jogo .g-legend div{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 12px;font-weight:800;font-size:.85rem;display:flex;gap:8px;align-items:center}
+#jogo .g-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0}
+@media(min-width:760px){#jogo .g-touch{max-width:520px;margin-left:auto;margin-right:auto}}
+@media(max-width:640px){
+  #jogo .g-hud{flex-direction:column;align-items:stretch}
+  #jogo .g-hud-group{justify-content:space-between;width:100%}
+  #jogo .g-progress{max-width:none;width:100%;flex:none}
+  #jogo .g-hud-btns{justify-content:flex-end}
+  #jogo .g-stage{min-height:210px}
+  #jogo .g-overlay{padding:10px}
+  #jogo .g-overlay-box{padding:16px 14px}
+  #jogo .g-overlay-box .emoji-big{font-size:34px}
+}
 
 /* ===== INTERATIVIDADE & MOVIMENTO ===== */
 @keyframes fadeUp{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -273,7 +337,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
         <span class="badge magenta">Mostra Pedagógica</span>
       </div>
       <h1>Estação Interativa<br><span class="hl-blue">Tecnologias</span> <span class="hl-green">das</span> <span class="hl-magenta">Comunicações</span></h1>
-      <p class="lead">Você rola o feed, acredita, compartilha — mas será que é verdade? Em 5 estações rápidas, experimente na prática como funcionam <strong>fake news, deepfakes, manipulação de manchetes, golpes online e cyberbullying</strong>. Sem palestra: você joga, erra, descobre e aprende.</p>
+      <p class="lead">Você rola o feed, acredita, compartilha — mas será que é verdade? Em 5 estações rápidas e um jogo de plataforma, experimente na prática como funcionam <strong>fake news, deepfakes, manipulação de manchetes, golpes online e cyberbullying</strong>. Sem palestra: você joga, erra, descobre e aprende.</p>
       <div class="event-card">
         <strong>Mostra Aprova ICET — Acervo Vivo</strong>
         <span>📅 10 de dezembro · 18h às 20h</span>
@@ -304,12 +368,13 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
     <button class="navpill" data-nav="estacao3" onclick="goTo('estacao3')">3 · Detetive da Manchete</button>
     <button class="navpill" data-nav="estacao4" onclick="goTo('estacao4')">4 · Caiu no Golpe?</button>
     <button class="navpill" data-nav="estacao5" onclick="goTo('estacao5')">5 · Cyberbullying</button>
+    <button class="navpill" data-nav="jogo" onclick="goTo('jogo')">6 · 🎮 Jogo Guardião</button>
     <button class="navpill" data-nav="resultado" onclick="goTo('resultado')">★ Meu resultado</button>
   </div>
 </div>
 
 <div class="progress-wrap">
-  <div class="progress-label" id="progressLabel">Seu progresso: 0 de 5 estações concluídas</div>
+  <div class="progress-label" id="progressLabel">Seu progresso: 0 de 6 estações concluídas</div>
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
   <div class="how">
     <div class="how-card"><b>⏱ Leva de 5 a 8 minutos</b><p>Faça na ordem ou pule direto para a estação que mais te chamar atenção. Cada uma vale pontos.</p></div>
@@ -466,6 +531,103 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
     <div class="chat" id="chatBox" aria-live="polite"></div>
     <div class="chat-choices" id="chatChoices"></div>
     <div class="feedback" id="fb5"></div>
+    <div style="margin-top:16px;text-align:right"><button class="btn btn-primary" onclick="goTo('jogo')">Próxima estação: Jogo Guardião da Verdade →</button></div>
+  </div>
+</section>
+
+
+<!-- ESTAÇÃO 6 — JOGO -->
+<section class="station s6" id="jogo">
+  <div class="station-head">
+    <div class="num">6</div>
+    <div>
+      <div class="tag">Jogo de plataforma · Os 4 temas em ação</div>
+      <h2>Guardião da Verdade — O Jogo</h2>
+      <p>Agora é hora de jogar o que você aprendeu! Você é o estudante guardião: corra e pule pelos <strong>4 mundos</strong> — O Feed, Laboratório Deepfake, Segurança da Informação e Cyberbullying — coletando <strong>fontes confiáveis, selos, cadeados e mensagens de apoio</strong> (+50 pontos cada), desviando de posts fake, deepfakes, golpes e comentários tóxicos (−1 vida) e respondendo aos <strong>checkpoints</strong> (+200 pontos e +1 vida). Vença os 4 mundos para concluir a estação.</p>
+    </div>
+  </div>
+  <div class="station-body">
+    <div class="scorebar"><span>Estação 6 — Guardião da Verdade</span><span id="score6">Vença os 4 mundos para concluir</span></div>
+    <div class="gamecard" id="gGameCard">
+      <div class="g-hud">
+        <div class="g-hud-group">
+          <div class="g-hud-item"><small>Pontos</small><span class="val" id="gHudScore">0</span></div>
+          <div class="g-hud-item"><small>Vidas</small><span class="g-hearts" id="gHudLives">❤️❤️❤️</span></div>
+          <div class="g-hud-item"><small>Mundo</small><span class="val" id="gHudLevel">1 / 4</span></div>
+          <div class="g-hud-item"><small>Coletados</small><span class="val" id="gHudCollect">0 / 0</span></div>
+        </div>
+        <div class="g-progress"><small style="font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Progresso da jornada</small><div class="g-progress-track"><div class="g-progress-fill" id="gProgressFill"></div></div></div>
+        <div class="g-hud-btns">
+          <button class="g-icon-btn" id="gBtnSound" aria-label="Som ligado ou desligado">🔊</button>
+          <button class="g-icon-btn" id="gBtnRestart" aria-label="Reiniciar jogo">↺</button>
+        </div>
+      </div>
+
+      <div class="g-stage" id="gStage">
+        <canvas id="gGame" width="960" height="540" aria-label="Área do jogo Guardião da Verdade"></canvas>
+        <div class="g-level-banner" id="gLevelBanner">🌐 <span>Mundo 1: <b>O Feed Mente?</b></span></div>
+        <div class="g-toast" id="gToast">+50 Fonte confiável!</div>
+
+        <div class="g-overlay" id="gOvStart">
+          <div class="g-overlay-box">
+            <div class="emoji-big">🛡️</div>
+            <h2>Pronto, Guardião?</h2>
+            <p>Colete todos os itens bons de cada mundo e chegue até a bandeira verde. Encostar em um perigo custa 1 vida — cair no buraco também. Nos checkpoints, responda certo para ganhar <b>+200 pontos e +1 vida</b>.</p>
+            <div class="g-keys"><span>← → ou A D &nbsp;mover</span><span>ESPAÇO / W / ↑ &nbsp;pular</span><span>Botões na tela &nbsp;no celular</span></div>
+            <button class="btn g-btn-primary" id="gBtnStart">▶ &nbsp;Começar a jogar</button>
+            <p style="font-size:13px">Leva de 2 a 3 minutos • 4 mundos • Sem cadastro</p>
+          </div>
+        </div>
+
+        <div class="g-overlay" id="gOvQuiz" hidden>
+          <div class="g-overlay-box" style="text-align:left">
+            <div style="text-align:center"><span style="background:#fef3c7;border:2px solid #f59e0b;color:#92400e;font-weight:900;padding:6px 12px;border-radius:999px;font-size:13px">⚑ CHECKPOINT — PERGUNTA RÁPIDA</span></div>
+            <h2 id="gQuizTitle" style="font-size:1.35rem;text-align:center;margin-top:14px;line-height:1.25"></h2>
+            <div class="g-quiz-options" id="gQuizOptions"></div>
+            <div class="g-quiz-feedback" id="gQuizFeedback"></div>
+            <button class="btn g-btn-primary" id="gBtnQuizContinue" hidden>Continuar jogando →</button>
+          </div>
+        </div>
+
+        <div class="g-overlay" id="gOvLevel" hidden>
+          <div class="g-overlay-box">
+            <div class="emoji-big">🎉</div>
+            <h2 id="gLevelDoneTitle">Mundo concluído!</h2>
+            <p id="gLevelDoneText"></p>
+            <div class="g-score-big" id="gLevelDoneScore">0</div>
+            <p style="margin-top:2px;font-weight:800;color:var(--muted)">pontos até agora</p>
+            <button class="btn g-btn-primary" id="gBtnNextLevel">Próximo mundo →</button>
+          </div>
+        </div>
+
+        <div class="g-overlay" id="gOvEnd" hidden>
+          <div class="g-overlay-box">
+            <div class="emoji-big" id="gEndEmoji">🏆</div>
+            <h2 id="gEndTitle">Você é um Guardião da Verdade!</h2>
+            <div class="g-stars" id="gEndStars">⭐⭐⭐</div>
+            <div class="g-score-big" id="gEndScore" style="margin-top:10px">0</div>
+            <p style="font-weight:800;color:var(--muted)">pontos finais</p>
+            <p id="gEndText"></p>
+            <button class="btn g-btn-primary" id="gBtnPlayAgain">↺ &nbsp;Jogar de novo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="g-touch" aria-label="Controles na tela">
+        <div class="g-touch-group">
+          <button class="g-touch-btn tb-left" id="gBtnLeft" aria-label="Mover para a esquerda">◀</button>
+          <button class="g-touch-btn tb-right" id="gBtnRight" aria-label="Mover para a direita">▶</button>
+        </div>
+        <button class="g-touch-btn tb-jump" id="gBtnJump" aria-label="Pular">⬆ &nbsp;PULAR</button>
+      </div>
+      <p class="g-hint">No computador: setas ou WASD para mover e Espaço para pular • No celular: use os botões acima</p>
+    </div>
+    <div class="g-legend">
+      <div><span class="g-dot" style="background:#17a8e0"></span> Coletável = +50 pontos</div>
+      <div><span class="g-dot" style="background:#ef4444"></span> Perigo = −1 vida</div>
+      <div><span class="g-dot" style="background:#f59e0b"></span> Checkpoint = pergunta (+200)</div>
+      <div><span class="g-dot" style="background:#00b44a"></span> Bandeira verde = fim do mundo</div>
+    </div>
     <div style="margin-top:16px;text-align:right"><button class="btn btn-green" onclick="goTo('resultado')">Ver meu resultado ★</button></div>
   </div>
 </section>
@@ -481,6 +643,7 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
     <div class="result-cell"><b id="r3">—</b><span>Manchetes</span></div>
     <div class="result-cell"><b id="r4">—</b><span>Golpes / Senhas</span></div>
     <div class="result-cell"><b id="r5">—</b><span>Cyberbullying</span></div>
+    <div class="result-cell"><b id="r6">—</b><span>Jogo Guardião</span></div>
   </div>
   <button class="btn restart" onclick="resetAll()">↺ Recomeçar a estação</button>
   <div class="checklist">
@@ -515,8 +678,8 @@ footer{max-width:1100px;margin:0 auto;padding:10px 18px 36px;color:var(--muted);
 
 <script>
 /* ============ ESTADO ============ */
-var done = {1:false,2:false,3:false,4:false,5:false};
-var scores = {1:0,2:0,3:0,4:0,5:0};
+var done = {1:false,2:false,3:false,4:false,5:false,6:false};
+var scores = {1:0,2:0,3:0,4:0,5:0,6:0};
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function showToast(msg){
   var t=document.getElementById('toast'); if(!t) return;
@@ -558,22 +721,22 @@ function completeStation(n){
   if(done[n]) return;
   done[n]=true;
   var count=0; for(var k in done) if(done[k]) count++;
-  document.getElementById('progressFill').style.width=(count*20)+'%';
-  document.getElementById('progressLabel').textContent='Seu progresso: '+count+' de 5 estações concluídas';
+  document.getElementById('progressFill').style.width=(count*100/6)+'%';
+  document.getElementById('progressLabel').textContent='Seu progresso: '+count+' de 6 estações concluídas';
   document.querySelectorAll('[data-nav]').forEach(function(p){
-    if(p.getAttribute('data-nav')==='estacao'+n) p.classList.add('done');
+    if(p.getAttribute('data-nav')==='estacao'+n || (n===6 && p.getAttribute('data-nav')==='jogo')) p.classList.add('done');
   });
   var cell=document.getElementById('r'+n); cell.textContent='✓'; cell.parentElement.style.animation='none'; void cell.parentElement.offsetWidth; cell.parentElement.style.animation='popIn .5s ease both';
   if(isNew){
-    launchConfetti(count===5);
-    showToast(count===5 ? '🏆 Todas as 5 estações concluídas! Você arrasou!' : '🎉 Estação '+n+' concluída! '+count+' de 5 — continue assim!');
+    launchConfetti(count===6);
+    showToast(count===6 ? '🏆 Todas as 6 estações concluídas! Você arrasou!' : '🎉 Estação '+n+' concluída! '+count+' de 6 — continue assim!');
   }
-  if(count===5){
+  if(count===6){
     document.getElementById('finalTitle').textContent='🏆 Você completou a Estação Interativa!';
     document.getElementById('finalText').textContent='Você investigou um feed, desmontou um deepfake, comparou manchetes, fugiu de golpes e enfrentou um caso de cyberbullying. Esse olhar crítico — parar, investigar, buscar e rastrear — é exatamente o que a disciplina de Tecnologias das Comunicações treinou o ano todo. Compartilhe o checklist, não a fake news.';
     setTimeout(function(){ goTo('resultado'); },700);
   } else {
-    document.getElementById('finalTitle').textContent='Faltam '+(5-count)+' estação(ões) — você está no caminho!';
+    document.getElementById('finalTitle').textContent='Faltam '+(6-count)+' estação(ões) — você está no caminho!';
   }
 }
 /* Entrada animada ao rolar + ripple nos cliques */
@@ -850,6 +1013,425 @@ function startChat(){
   ]);
 }
 startChat();
+
+/* ============ ESTAÇÃO 6 — JOGO GUARDIÃO DA VERDADE ============ */
+(function(){
+"use strict";
+var canvas=document.getElementById('gGame'), ctx=canvas.getContext('2d');
+var W=960,H=540;
+var hudScore=document.getElementById('gHudScore'), hudLives=document.getElementById('gHudLives'),
+    hudLevel=document.getElementById('gHudLevel'), hudCollect=document.getElementById('gHudCollect'),
+    progressFill=document.getElementById('gProgressFill'), toast=document.getElementById('gToast'),
+    levelBanner=document.getElementById('gLevelBanner');
+
+var soundOn=true, audioCtx=null;
+function beep(freq,dur,type,vol){
+  if(!soundOn) return;
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended') audioCtx.resume();
+    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.12,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+(dur||0.12));
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+(dur||0.12));
+  }catch(e){}
+}
+function sfx(name){
+  if(name==='jump') beep(520,0.12,'square',0.07);
+  if(name==='collect'){beep(880,0.1,'sine',0.12); setTimeout(function(){beep(1320,0.14,'sine',0.1)},70);}
+  if(name==='hurt'){beep(160,0.25,'sawtooth',0.12);}
+  if(name==='good'){beep(660,0.12,'sine',0.12); setTimeout(function(){beep(990,0.2,'sine',0.12)},110);}
+  if(name==='win'){[523,659,784,1046].forEach(function(f,i){setTimeout(function(){beep(f,0.22,'sine',0.12)},i*120)});}
+}
+
+function P(x,y,w,h){return{x:x,y:y,w:w,h:h||22}}
+function C(x,y,type,label){return{x:x,y:y,type:type,label:label,taken:false,bob:Math.random()*6}}
+function Hz(x,y,type,label,minX,maxX){return{x:x,y:y,w:44,h:44,type:type,label:label,minX:minX,maxX:maxX,dir:1,speed:0.7,startX:x}}
+
+var LEVELS=[
+{
+  name:"O Feed Mente?", icon:"🌐", sky:["#7dd3fc","#e0f2fe"], ground:"#0b5ed7", groundTop:"#17a8e0",
+  worldW:2280,
+  platforms:[P(0,470,420),P(470,470,340),P(860,470,420),P(1330,470,340),P(1720,470,560),
+    P(180,360,150),P(540,350,150),P(920,340,150),P(1180,260,140),P(1480,350,150),P(1820,340,150),P(2050,260,150)],
+  collectibles:[C(240,320,'fonte','Fonte confiável'),C(600,310,'fonte','Fonte confiável'),C(980,300,'selo','Selo de verificação'),C(1240,220,'fonte','Fonte confiável'),C(1540,310,'selo','Selo de verificação'),C(1880,300,'fonte','Fonte confiável'),C(2110,220,'selo','Selo de verificação')],
+  hazards:[Hz(560,426,'fake','POST FAKE',500,760),Hz(1020,426,'fake','POST FAKE',900,1220),Hz(1800,426,'fake','POST FAKE',1760,2100)],
+  checkpoint:{x:1380,y:394},
+  quiz:{q:"Você vê uma manchete chocante, sem fonte, pedindo para compartilhar rápido. O que fazer?",opts:["Compartilhar antes que apaguem","Checar o mesmo fato em outro site confiável","Comentar sem abrir a matéria"],correct:1,why:"Isso mesmo! Parar e checar em outra fonte é o passo que quebra a corrente da fake news."},
+  learn:"No feed, velocidade é armadilha: quem checa, não espalha desinformação."
+},
+{
+  name:"Laboratório Deepfake", icon:"🎭", sky:["#c4b5fd","#ede9fe"], ground:"#5b21b6", groundTop:"#8b5cf6",
+  worldW:2280,
+  platforms:[P(0,470,380),P(430,470,360),P(840,470,380),P(1270,470,360),P(1680,470,600),
+    P(150,350,150),P(500,330,150),P(880,350,150),P(1120,250,140),P(1420,340,150),P(1780,330,150),P(2020,250,150)],
+  collectibles:[C(210,310,'selo','Selo de verificação'),C(560,290,'selo','Selo de verificação'),C(940,310,'fonte','Fonte confiável'),C(1180,210,'selo','Selo de verificação'),C(1480,300,'fonte','Fonte confiável'),C(1840,290,'selo','Selo de verificação'),C(2080,210,'fonte','Fonte confiável')],
+  hazards:[Hz(520,426,'deepfake','DEEPFAKE',460,730),Hz(980,426,'deepfake','DEEPFAKE',880,1160),Hz(1820,426,'deepfake','DEEPFAKE',1740,2120)],
+  checkpoint:{x:1330,y:394},
+  quiz:{q:"Qual destes é um sinal clássico de deepfake em vídeo?",opts:["A pessoa pisca de forma estranha e a borda do rosto fica borrada","O vídeo está em alta definição","Uma pessoa famosa aparece falando"],correct:0,why:"Perfeito! Piscadas irregulares, bordas borradas e luz inconsistente são os sinais que os checadores procuram."},
+  learn:"Deepfake imita o rosto, mas tropeça nos detalhes: olhos, bordas e iluminação."
+},
+{
+  name:"Segurança da Informação", icon:"🔒", sky:["#6ee7b7","#ecfdf5"], ground:"#065f46", groundTop:"#10b981",
+  worldW:2280,
+  platforms:[P(0,470,400),P(450,470,340),P(840,470,400),P(1290,470,340),P(1680,470,600),
+    P(170,355,150),P(520,340,150),P(900,345,150),P(1150,255,140),P(1450,345,150),P(1800,335,150),P(2040,255,150)],
+  collectibles:[C(230,315,'cadeado','Cadeado'),C(580,300,'cadeado','Cadeado'),C(960,305,'cadeado','Cadeado'),C(1210,215,'selo','Verificação em 2 etapas'),C(1510,305,'cadeado','Cadeado'),C(1860,295,'cadeado','Cadeado'),C(2100,215,'selo','Verificação em 2 etapas')],
+  hazards:[Hz(540,426,'phishing','PHISHING',480,730),Hz(1000,426,'phishing','PHISHING',890,1180),Hz(1840,426,'phishing','PHISHING',1750,2130)],
+  checkpoint:{x:1350,y:394},
+  quiz:{q:"Chega um e-mail: 'Sua conta será bloqueada! Clique e digite sua senha agora.' O que é isso, provavelmente?",opts:["Um aviso normal do banco","Phishing — golpe para roubar sua senha","Uma promoção imperdível"],correct:1,why:"Exato! Urgência + link + pedido de senha é a receita do phishing. Nunca clique: entre no app ou site oficial por conta própria."},
+  learn:"Senha boa é longa e única — e nenhum serviço sério pede sua senha por e-mail."
+},
+{
+  name:"Cyberbullying: E Agora?", icon:"💬", sky:["#f9a8d4","#fdf2f8"], ground:"#9d174d", groundTop:"#ec4899",
+  worldW:2280,
+  platforms:[P(0,470,420),P(470,470,340),P(860,470,420),P(1330,470,340),P(1720,470,560),
+    P(180,360,150),P(540,350,150),P(920,340,150),P(1180,260,140),P(1480,350,150),P(1820,340,150),P(2050,260,150)],
+  collectibles:[C(240,320,'apoio','Mensagem de apoio'),C(600,310,'apoio','Mensagem de apoio'),C(980,300,'apoio','Mensagem de apoio'),C(1240,220,'apoio','Mensagem de apoio'),C(1540,310,'apoio','Mensagem de apoio'),C(1880,300,'apoio','Mensagem de apoio'),C(2110,220,'apoio','Mensagem de apoio')],
+  hazards:[Hz(560,426,'toxico','COMENTÁRIO TÓXICO',500,760),Hz(1020,426,'toxico','COMENTÁRIO TÓXICO',900,1220),Hz(1800,426,'toxico','COMENTÁRIO TÓXICO',1760,2100)],
+  checkpoint:{x:1380,y:394},
+  quiz:{q:"Num grupo da turma, colegas estão zoando e expondo um aluno. Qual é a melhor atitude?",opts:["Rir e compartilhar para não ficar de fora","Ignorar — não é problema meu","Apoiar a vítima, guardar as provas e denunciar"],correct:2,why:"Isso! Quem assiste também escolhe. Apoiar, registrar e denunciar protege a vítima e interrompe o ciclo."},
+  learn:"Contra o cyberbullying, silêncio não é neutralidade: apoio e denúncia protegem."
+}
+];
+
+var state='start';
+var levelIdx=0, score=0, lives=3, totalCollected=0, totalItems=0, quizCorrect=0;
+var camX=0, hurtTimer=0, time=0;
+var player={x:60,y:380,w:36,h:48,vx:0,vy:0,onGround:false,face:1,walk:0};
+var level=null, checkpointDone=false;
+var keys={left:false,right:false,jump:false};
+var jumpHeld=false;
+
+function cloneLevel(i){ return JSON.parse(JSON.stringify(LEVELS[i])); }
+function loadLevel(i,keepScore){
+  levelIdx=i; level=cloneLevel(i); checkpointDone=false;
+  player.x=60; player.y=380; player.vx=0; player.vy=0; camX=0; hurtTimer=0;
+  totalItems=LEVELS.reduce(function(a,l){return a+l.collectibles.length},0);
+  levelBanner.innerHTML=level.icon+' <span>Mundo '+(i+1)+': <b>'+level.name+'</b></span>';
+  updateHUD();
+}
+function updateHUD(){
+  hudScore.textContent=score;
+  var h=''; for(var i=0;i<Math.max(0,lives);i++) h+='❤️'; if(lives<=0) h='💔';
+  hudLives.textContent=h;
+  hudLevel.textContent=(levelIdx+1)+' / 4';
+  var got=level?level.collectibles.filter(function(c){return c.taken}).length:0;
+  hudCollect.textContent=got+' / '+(level?level.collectibles.length:0);
+  var frac=(levelIdx + (player.x/Math.max(1,level?level.worldW:1)))/4;
+  progressFill.style.width=Math.min(100,Math.max(0,frac*100))+'%';
+}
+var toastTimer=null;
+function showGToast(msg,color){
+  toast.textContent=msg; toast.style.background=color||'#12263a'; toast.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove('show')},1400);
+}
+
+/* Entrada — teclado só captura quando o jogo está ativo e visível, para não travar a rolagem da página */
+function gameActive(){
+  if(state==='start') return false;
+  var r=canvas.getBoundingClientRect();
+  return r.bottom>0 && r.top<window.innerHeight;
+}
+document.addEventListener('keydown',function(e){
+  if(!gameActive()) return;
+  if(e.code==='ArrowLeft'||e.code==='KeyA'){keys.left=true; e.preventDefault();}
+  if(e.code==='ArrowRight'||e.code==='KeyD'){keys.right=true; e.preventDefault();}
+  if(e.code==='ArrowUp'||e.code==='KeyW'||e.code==='Space'){keys.jump=true; e.preventDefault();}
+});
+document.addEventListener('keyup',function(e){
+  if(e.code==='ArrowLeft'||e.code==='KeyA') keys.left=false;
+  if(e.code==='ArrowRight'||e.code==='KeyD') keys.right=false;
+  if(e.code==='ArrowUp'||e.code==='KeyW'||e.code==='Space') keys.jump=false;
+});
+function bindTouch(id,prop){
+  var el=document.getElementById(id);
+  function on(e){e.preventDefault(); keys[prop]=true; if(prop==='jump') tryJump();}
+  function off(e){e.preventDefault(); keys[prop]=false;}
+  el.addEventListener('pointerdown',on); el.addEventListener('pointerup',off);
+  el.addEventListener('pointerleave',off); el.addEventListener('pointercancel',off);
+  el.addEventListener('touchstart',on,{passive:false}); el.addEventListener('touchend',off);
+}
+bindTouch('gBtnLeft','left'); bindTouch('gBtnRight','right'); bindTouch('gBtnJump','jump');
+
+function tryJump(){
+  if(state!=='playing') return;
+  if(player.onGround){ player.vy=-13.2; player.onGround=false; sfx('jump'); }
+}
+function rectsOverlap(a,b){return a.x<b.x+b.w && a.x+a.w>b.x && a.y<b.y+b.h && a.y+a.h>b.y}
+
+function hurt(reason){
+  if(hurtTimer>0) return;
+  lives--; hurtTimer=90; sfx('hurt');
+  showGToast(reason||'Ai! −1 vida','#dc2626');
+  updateHUD();
+  if(lives<=0){ endGame(false); }
+  else { player.x=Math.max(40,player.x-10); player.vy=-7; }
+}
+function respawnAtStart(){
+  lives--; sfx('hurt'); updateHUD();
+  if(lives<=0){ endGame(false); return; }
+  showGToast('Você caiu! −1 vida','#dc2626');
+  player.x=60; player.y=380; player.vx=0; player.vy=0; camX=0;
+}
+
+function update(){
+  if(state!=='playing') return;
+  time++;
+  var speed=4.2;
+  player.vx=0;
+  if(keys.left){player.vx=-speed; player.face=-1;}
+  if(keys.right){player.vx=speed; player.face=1;}
+  if(keys.jump && !jumpHeld){ tryJump(); }
+  jumpHeld=keys.jump;
+
+  player.vy+=0.62; if(player.vy>16) player.vy=16;
+
+  player.x+=player.vx;
+  level.platforms.forEach(function(p){
+    if(rectsOverlap(player,p)){
+      if(player.vx>0) player.x=p.x-player.w;
+      else if(player.vx<0) player.x=p.x+p.w;
+    }
+  });
+  if(player.x<0) player.x=0;
+  if(player.x>level.worldW-player.w) player.x=level.worldW-player.w;
+
+  player.y+=player.vy; player.onGround=false;
+  level.platforms.forEach(function(p){
+    if(rectsOverlap(player,p)){
+      if(player.vy>0){ player.y=p.y-player.h; player.vy=0; player.onGround=true; }
+      else if(player.vy<0){ player.y=p.y+p.h; player.vy=0; }
+    }
+  });
+  if(player.onGround && (keys.left||keys.right)) player.walk+=0.25; else player.walk=0;
+
+  if(player.y>H+80){ respawnAtStart(); return; }
+  if(hurtTimer>0) hurtTimer--;
+
+  level.hazards.forEach(function(hz){
+    hz.x+=hz.speed*hz.dir;
+    if(hz.x>hz.maxX) hz.dir=-1;
+    if(hz.x<hz.minX) hz.dir=1;
+    if(hurtTimer<=0 && rectsOverlap(player,{x:hz.x+5,y:hz.y+5,w:hz.w-10,h:hz.h-5})){
+      var labels={'fake':'Post fake! −1 vida','deepfake':'Deepfake! −1 vida','phishing':'Phishing! −1 vida','toxico':'Comentário tóxico! −1 vida'};
+      hurt(labels[hz.type]||'Perigo! −1 vida');
+    }
+  });
+
+  level.collectibles.forEach(function(c){
+    if(c.taken) return;
+    var bobY=c.y+Math.sin(time*0.06+c.bob)*5;
+    if(rectsOverlap(player,{x:c.x-6,y:bobY-6,w:44,h:44})){
+      c.taken=true; score+=50; totalCollected++; sfx('collect');
+      showGToast('+50 • '+c.label+'!','#008f3a'); updateHUD();
+    }
+  });
+
+  if(!checkpointDone){
+    var cp=level.checkpoint;
+    if(rectsOverlap(player,{x:cp.x,y:cp.y,w:36,h:76})){ openQuiz(); return; }
+  }
+
+  var goalX=level.worldW-110;
+  if(rectsOverlap(player,{x:goalX,y:380,w:44,h:90})){ completeLevel(); return; }
+
+  var target=player.x+player.w/2-W/2;
+  camX=Math.max(0,Math.min(level.worldW-W,target));
+  var frac=(levelIdx + (player.x/Math.max(1,level.worldW)))/4;
+  progressFill.style.width=Math.min(100,frac*100)+'%';
+}
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+function drawItem(c){
+  if(c.taken) return;
+  var y=c.y+Math.sin(time*0.06+c.bob)*5, x=c.x;
+  ctx.save(); ctx.translate(x+16,y+16);
+  ctx.fillStyle='rgba(255,255,255,0.85)'; ctx.beginPath(); ctx.arc(0,0,21,0,7); ctx.fill();
+  ctx.lineWidth=2.5;
+  if(c.type==='fonte'){
+    ctx.fillStyle='#fff'; ctx.strokeStyle='#0b5ed7'; rr(-11,-14,22,28,4); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle='#7db8f0'; ctx.lineWidth=2;
+    [-6,0,6].forEach(function(yy){ctx.beginPath();ctx.moveTo(-6,yy);ctx.lineTo(6,yy);ctx.stroke();});
+  } else if(c.type==='selo'){
+    ctx.fillStyle='#00b44a'; ctx.beginPath(); ctx.arc(0,0,15,0,7); ctx.fill();
+    ctx.strokeStyle='#fff'; ctx.lineWidth=3.5; ctx.beginPath(); ctx.moveTo(-7,0); ctx.lineTo(-2,6); ctx.lineTo(8,-6); ctx.stroke();
+  } else if(c.type==='cadeado'){
+    ctx.fillStyle='#ffb800'; rr(-12,-4,24,18,4); ctx.fill();
+    ctx.strokeStyle='#92600a'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(0,-5,8,Math.PI,0); ctx.stroke();
+    ctx.fillStyle='#7a4d00'; ctx.beginPath(); ctx.arc(0,4,3.5,0,7); ctx.fill();
+  } else if(c.type==='apoio'){
+    ctx.fillStyle='#ec4899'; ctx.beginPath();
+    ctx.moveTo(0,12); ctx.bezierCurveTo(-18,2,-12,-12,0,-5); ctx.bezierCurveTo(12,-12,18,2,0,12); ctx.fill();
+  }
+  ctx.restore();
+}
+function drawHazard(hz){
+  var x=hz.x,y=hz.y;
+  ctx.save();
+  var colors={'fake':'#dc2626','deepfake':'#7c3aed','phishing':'#b45309','toxico':'#374151'};
+  var col=colors[hz.type]||'#dc2626';
+  ctx.fillStyle='#fff'; ctx.strokeStyle=col; ctx.lineWidth=2.5; rr(x,y,hz.w,hz.h,9); ctx.fill(); ctx.stroke();
+  ctx.fillStyle=col; rr(x,y,hz.w,15,9); ctx.fill();
+  var sym={'fake':'✕','deepfake':'◉','phishing':'✉','toxico':'!'}[hz.type]||'!';
+  ctx.font='900 20px Nunito,sans-serif'; ctx.fillStyle=col; ctx.textAlign='center';
+  ctx.fillText(sym,x+hz.w/2,y+36);
+  ctx.restore();
+  ctx.fillStyle='rgba(18,38,58,.9)'; ctx.font='800 9px Nunito,sans-serif'; ctx.textAlign='center';
+  var lbl={'fake':'FAKE','deepfake':'DEEPFAKE','phishing':'GOLPE','toxico':'TÓXICO'}[hz.type];
+  ctx.fillText(lbl,hz.x+hz.w/2,hz.y+hz.h+12);
+}
+function drawPlayer(){
+  var x=player.x,y=player.y;
+  var blink=(hurtTimer>0 && Math.floor(time/4)%2===0);
+  ctx.save(); if(blink) ctx.globalAlpha=0.35;
+  var legSwing=player.onGround&&(keys.left||keys.right)?Math.sin(player.walk*2)*5:0;
+  ctx.fillStyle='#1e3a5f'; rr(x+6,y+34+(legSwing>0?-Math.abs(legSwing)*0.3:0),10,13,3); ctx.fill();
+  rr(x+20,y+34+(legSwing<0?-Math.abs(legSwing)*0.3:0),10,13,3); ctx.fill();
+  ctx.fillStyle='#0b5ed7'; rr(x+4,y+16,28,22,7); ctx.fill();
+  ctx.fillStyle='#ff7a00'; rr(x+(player.face===1?0:24),y+18,10,16,4); ctx.fill();
+  ctx.fillStyle='#f2c79b'; ctx.beginPath(); ctx.arc(x+18,y+10,11,0,7); ctx.fill();
+  ctx.fillStyle='#3b2314'; ctx.beginPath(); ctx.arc(x+18,y+5,11,Math.PI,0); ctx.fill();
+  var sx=x+(player.face===1?26:-8);
+  ctx.fillStyle='#00b44a'; ctx.strokeStyle='#fff'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(sx+8,y+14); ctx.lineTo(sx+16,y+17); ctx.lineTo(sx+15,y+30); ctx.lineTo(sx+8,y+36); ctx.lineTo(sx+1,y+30); ctx.lineTo(sx,y+17); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle='#fff'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(sx+4,y+24); ctx.lineTo(sx+7,y+27); ctx.lineTo(sx+12,y+20); ctx.stroke();
+  ctx.restore();
+}
+function draw(){
+  if(!level){ ctx.fillStyle='#87ceeb'; ctx.fillRect(0,0,W,H); return; }
+  var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,level.sky[0]); g.addColorStop(1,level.sky[1]);
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='rgba(255,255,255,0.75)';
+  for(var i=0;i<7;i++){
+    var cx=((i*340 - camX*0.3) % (W+220) + W+220)%(W+220)-110;
+    var cy=50+(i%3)*46;
+    ctx.beginPath(); ctx.ellipse(cx,cy,52,18,0,0,7); ctx.ellipse(cx+28,cy+4,36,14,0,0,7); ctx.fill();
+  }
+  ctx.fillStyle='rgba(255,255,255,0.35)';
+  for(var j=0;j<10;j++){
+    var bx=((j*260 - camX*0.5)%(W+200)+W+200)%(W+200)-100;
+    ctx.fillRect(bx,300-(j%3)*30,90,170);
+  }
+  ctx.save(); ctx.translate(-camX,0);
+  level.platforms.forEach(function(p){
+    ctx.fillStyle=level.ground; rr(p.x,p.y,p.w,p.h+14,8); ctx.fill();
+    ctx.fillStyle=level.groundTop; rr(p.x,p.y,p.w,10,6); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.18)';
+    for(var k=14;k<p.w-10;k+=36) ctx.fillRect(p.x+k,p.y+16,16,3);
+  });
+  var cp=level.checkpoint;
+  ctx.fillStyle='#92400e'; ctx.fillRect(cp.x+14,cp.y,5,76);
+  ctx.fillStyle=checkpointDone?'#9ca3af':'#f59e0b';
+  ctx.beginPath(); ctx.moveTo(cp.x+19,cp.y); ctx.lineTo(cp.x+44,cp.y+11); ctx.lineTo(cp.x+19,cp.y+22); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#12263a'; ctx.font='900 11px Nunito,sans-serif'; ctx.textAlign='center';
+  ctx.fillText(checkpointDone?'✓ CHECKPOINT':'CHECKPOINT',cp.x+18,cp.y+94);
+  var gx=level.worldW-110;
+  ctx.fillStyle='#065f46'; ctx.fillRect(gx+16,380,6,90);
+  ctx.fillStyle='#00b44a'; ctx.beginPath(); ctx.moveTo(gx+22,380); ctx.lineTo(gx+58,392); ctx.lineTo(gx+22,404); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#12263a'; ctx.font='900 11px Nunito,sans-serif'; ctx.fillText('CHEGADA',gx+22,486);
+  level.collectibles.forEach(drawItem);
+  level.hazards.forEach(drawHazard);
+  drawPlayer();
+  ctx.restore();
+  if(player.x<220 && levelIdx===0 && state==='playing'){
+    ctx.fillStyle='rgba(18,38,58,.78)'; rr(14,H-44,340,32,999); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='800 13px Nunito,sans-serif'; ctx.textAlign='left';
+    ctx.fillText('Use ← → para correr e ESPAÇO para pular →',28,H-23);
+  }
+}
+function loop(){ update(); draw(); requestAnimationFrame(loop); }
+
+var ovStart=document.getElementById('gOvStart'), ovQuiz=document.getElementById('gOvQuiz'),
+    ovLevel=document.getElementById('gOvLevel'), ovEnd=document.getElementById('gOvEnd');
+function hideAll(){[ovStart,ovQuiz,ovLevel,ovEnd].forEach(function(o){o.hidden=true})}
+function openQuiz(){
+  state='quiz'; checkpointDone=true;
+  document.getElementById('gQuizTitle').textContent=level.quiz.q;
+  var box=document.getElementById('gQuizOptions'); box.innerHTML='';
+  var fb=document.getElementById('gQuizFeedback'); fb.className='g-quiz-feedback'; fb.textContent='';
+  document.getElementById('gBtnQuizContinue').hidden=true;
+  level.quiz.opts.forEach(function(opt,i){
+    var b=document.createElement('button'); b.className='g-quiz-opt'; b.textContent=['A','B','C'][i]+' — '+opt;
+    b.onclick=function(){
+      var all=box.querySelectorAll('.g-quiz-opt'); all.forEach(function(x){x.disabled=true});
+      if(i===level.quiz.correct){
+        b.classList.add('correct'); score+=200; quizCorrect++; sfx('good');
+        if(lives<5) lives++;
+        fb.textContent='✅ +200 pontos e +1 vida! '+level.quiz.why; fb.classList.add('show','ok');
+        showGToast('+200 • Checkpoint!','#008f3a');
+      } else {
+        b.classList.add('wrong'); all[level.quiz.correct].classList.add('correct'); sfx('hurt');
+        lives--; fb.textContent='⚠️ Não foi dessa vez (−1 vida). '+level.quiz.why; fb.classList.add('show','no');
+        if(lives<=0){ fb.textContent+=' Suas vidas acabaram — clique em continuar para ver o resultado.'; }
+      }
+      updateHUD();
+      document.getElementById('gBtnQuizContinue').hidden=false;
+    };
+    box.appendChild(b);
+  });
+  ovQuiz.hidden=false;
+}
+document.getElementById('gBtnQuizContinue').onclick=function(){
+  ovQuiz.hidden=true;
+  if(lives<=0){ endGame(false); return; }
+  state='playing';
+};
+function completeLevel(){
+  sfx('win');
+  var got=level.collectibles.filter(function(c){return c.taken}).length;
+  score+=got*10;
+  if(levelIdx>=3){ endGame(true); return; }
+  state='leveldone';
+  document.getElementById('gLevelDoneTitle').textContent=level.icon+' Mundo '+(levelIdx+1)+' concluído!';
+  document.getElementById('gLevelDoneText').textContent=level.learn+' Você coletou '+got+' de '+level.collectibles.length+' itens neste mundo.';
+  document.getElementById('gLevelDoneScore').textContent=score;
+  ovLevel.hidden=false; updateHUD();
+}
+document.getElementById('gBtnNextLevel').onclick=function(){
+  ovLevel.hidden=true; loadLevel(levelIdx+1,true); state='playing';
+  showGToast('Mundo '+(levelIdx+1)+': '+level.name,'#0b4ea2');
+};
+function endGame(won){
+  state='end'; hideAll(); ovEnd.hidden=false; updateHUD();
+  if(won) progressFill.style.width='100%';
+  document.getElementById('gEndScore').textContent=score;
+  var pct=totalItems?totalCollected/totalItems:0;
+  var stars=won?(pct>=0.8 && quizCorrect>=3?'⭐⭐⭐':pct>=0.5?'⭐⭐☆':'⭐☆☆'):'☆☆☆';
+  document.getElementById('gEndStars').textContent=stars;
+  var scoreEl=document.getElementById('score6');
+  if(won){
+    document.getElementById('gEndEmoji').textContent='🏆';
+    document.getElementById('gEndTitle').textContent='Você é um Guardião da Verdade!';
+    document.getElementById('gEndText').textContent='Você atravessou os 4 mundos, coletou '+totalCollected+' de '+totalItems+' itens e acertou '+quizCorrect+' de 4 checkpoints. Leve com você: pare, investigue a fonte, encontre outra cobertura e rastreie a origem — o SIFT em ação. Estação 6 concluída!';
+    sfx('win');
+    if(scoreEl) scoreEl.textContent='✓ Jogo vencido — '+score+' pontos no Guardião';
+    if(typeof completeStation==='function') completeStation(6);
+  } else {
+    document.getElementById('gEndEmoji').textContent='💪';
+    document.getElementById('gEndTitle').textContent='Quase lá, Guardião!';
+    document.getElementById('gEndText').textContent='As fakes ganharam essa rodada — mas é assim que se aprende. Você fez '+score+' pontos e coletou '+totalCollected+' itens. Tente de novo: pule por cima dos perigos e pense antes de encostar em qualquer manchete chamativa. Vença os 4 mundos para concluir a estação.';
+    if(scoreEl) scoreEl.textContent='Você fez '+score+' pontos — jogue de novo e vença os 4 mundos';
+  }
+}
+function startGame(){
+  score=0; lives=3; totalCollected=0; quizCorrect=0;
+  hideAll(); loadLevel(0,true); state='playing';
+  showGToast('Mundo 1: O Feed Mente? Colete as fontes!','#0b4ea2');
+  beep(660,0.1,'sine',0.1);
+  document.getElementById('gGameCard').scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('gBtnStart').onclick=startGame;
+document.getElementById('gBtnPlayAgain').onclick=startGame;
+document.getElementById('gBtnRestart').onclick=function(){ if(state!=='start') startGame(); };
+document.getElementById('gBtnSound').onclick=function(e){ soundOn=!soundOn; e.currentTarget.textContent=soundOn?'🔊':'🔇'; if(soundOn) beep(880,0.08,'sine',0.1); };
+
+loadLevel(0,true); state='start';
+requestAnimationFrame(loop);
+})();
+
 </script>
 </body>
 </html>
